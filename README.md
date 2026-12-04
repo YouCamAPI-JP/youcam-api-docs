@@ -50,6 +50,7 @@ YouCam API は、画像・動画生成をはじめ、AI肌解析やバーチャ�
 
 - [YouCam API 公式ドキュメント（英語）](https://docs.perfectcorp.com/develop/introduction)
 - [YouCam API 公式サイト](https://yce.perfectcorp.com/ja/ai-api)
+- [YouCam API 公式 GitHub（MCP サーバー・Skills、英語）](https://github.com/YouCam-API)
 - 日本国内お問い合わせ: sales_pfj@perfectcorp.com
 
 ## ライセンス
