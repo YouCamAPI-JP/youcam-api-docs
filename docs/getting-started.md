@@ -1,12 +1,12 @@
 # はじめに
 
-> 出典: [公式 Quick Start Guide](https://docs.perfectcorp.com/develop/quick_start_guide) / [API Server](https://docs.perfectcorp.com/develop/api_server) / [AI Skin Analysis リファレンス](https://docs.perfectcorp.com/reference/ai_skin_analysis)（2026年10月時点の内容をもとに作成）。最新の正式仕様は公式ドキュメントを優先してください。
+> 出典: [公式 Quick Start Guide](https://docs.perfectcorp.com/develop/quick_start_guide) / [API Server](https://docs.perfectcorp.com/develop/api_server) / [AI Skin Analysis リファレンス](https://docs.perfectcorp.com/reference/ai_skin_analysis)（2026年12月時点の内容で確認）。最新の正式仕様は公式ドキュメントを優先してください。
 
 ## 1. アカウント登録と API キーの取得
 
 1. [YouCam API 公式サイト](https://yce.perfectcorp.com/ja/ai-api) で無料アカウントを登録します。
-2. 利用するには「ユニット（Unit）」が必要です。プランを購入・契約してユニットを用意します。AI 機能ごとに消費ユニット数が異なります。
-3. [API コンソール](https://yce.makeupar.com/api-console/en/api-keys/) の「API Key」タブで API キーを発行します。契約プラン・残りユニット・利用履歴もここで確認できます。
+2. 利用するには「ユニット（Unit）」が必要です。プランを購入・契約してユニットを用意します。AI 機能ごとに消費ユニット数が異なります（肌診断の例は [docs/examples.md](examples.md#消費ユニット) を参照）。
+3. [API コンソール](https://yce.makeupar.com/api-console/ja/api-keys/) で API キーを発行します。契約プラン・残りユニット・利用履歴もここで確認できます。
 
 > **注意:** シークレットキーは**発行したときにしか表示されません**。後から再表示できないため、発行直後に安全な場所へ保存してください（公式 FAQ より）。
 
@@ -47,7 +47,7 @@ https://yce-api-01.makeupar.com
 
 1. **ファイル登録**: File API（`POST /s2s/v2.0/file`）にファイル情報を送り、アップロード先 URL と `file_id` を受け取る
 2. **アップロード**: 受け取った URL に画像を `PUT` で送る
-   - ⚠️ File API を呼ぶだけではアップロードされません。この手順を忘れると、後の AI API で 404 や 500 エラーになります。
+   - ⚠️ File API を呼ぶだけではアップロードされません。この手順を忘れると、後の AI API で 404（Not Found）または 500（`unknown_internal_error`）エラーになります。
    - アップロードの代わりに、公開されている画像 URL を直接指定することもできます。
 3. **タスク作成**: 機能ごとの API（例: `POST /s2s/v2.0/task/skin-analysis`）に `file_id` を渡し、`task_id` を受け取る
 4. **状態確認（ポーリング）**: `GET /s2s/v2.0/task/skin-analysis/<task_id>` を一定間隔で呼び、`task_status` が `success` か `error` になるまで待つ
@@ -59,7 +59,7 @@ https://yce-api-01.makeupar.com
 
 ## 5. 動作確認
 
-いちばん手軽なのは、公式の [API Playground](https://yce.makeupar.com/api-console/en/api-playground/ai-skin-analysis/) を使う方法です。ブラウザ上で API キーを設定し、機能を選んでパラメータを入れて実行でき、サンプルコードも自動で作られます。
+いちばん手軽なのは、公式の [API Playground](https://yce.makeupar.com/api-console/ja/api-playground/ai-skin-analysis/) を使う方法です。ブラウザ上で API キーを設定し、機能を選んでパラメータを入れて実行でき、サンプルコードも自動で作られます。
 
 コマンドラインで試す場合は、まず File API でファイル登録ができるか確認します。
 
