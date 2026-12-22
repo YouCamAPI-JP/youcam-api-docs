@@ -113,7 +113,7 @@ YouCam API は、AI を使った美容・ファッション・画像／動画編
 | [API プレイグラウンド](https://docs.perfectcorp.com/develop/api_playground) | ブラウザ上で API を試し、サンプルコードを作れる環境 |
 | [Webhook](https://docs.perfectcorp.com/develop/webhook) | AI タスクの完了（`success` / `error`）を HTTPS で通知する仕組み。[API コンソール](https://yce.makeupar.com/api-console/ja/webhook/) で最大 10 件まで登録できる。`webhook-signature` ヘッダーの署名（`v1,` に続く base64 の HMAC-SHA256）で正当性を確認できる。通知の本文には `created_at`・`data.task_id`・`data.task_status` が入る |
 | [Skills](https://docs.perfectcorp.com/develop/agent_skills) | AI エージェント向けの「スキル」集（[GitHub: YouCam-API/skills](https://github.com/YouCam-API/skills)）。肌診断・メイク提案・ヘア・服の試着など 6 種類 |
-| [CLI](https://docs.perfectcorp.com/develop/cli) | コマンドラインから AI タスクの実行・状態確認・残りユニットの確認ができるツール（`npm install -g @youcam_cli/youcam-cli`、Node.js 18 以上）。`youcam auth login <APIキー>` でログインする |
+| [CLI](https://docs.perfectcorp.com/develop/cli) | コマンドラインから AI タスクの実行・状態確認・残りユニットの確認ができるツール（`npm install -g @youcam_cli/youcam-cli`、Node.js 18 以上）。`youcam auth login <APIキー>` で保存した鍵（`~/.youcam-cli/credentials.json` に平文で保存）か、環境変数 `YOUCAM_CLI_API_KEY`（こちらが優先。`YOUCAM_API_KEY` とは名前が違う）を使う |
 | [MCP](https://docs.perfectcorp.com/develop/mcp) | AI アシスタントから YouCam API を呼び出せる MCP サーバー。詳しくは [docs/mcp.md](mcp.md) |
 
 ## トラブルシューティング

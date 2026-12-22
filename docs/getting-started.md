@@ -47,7 +47,7 @@ https://yce-api-01.makeupar.com
 
 1. **ファイル登録**: File API（`POST /s2s/v2.0/file`）にファイル情報を送り、アップロード先 URL と `file_id` を受け取る
 2. **アップロード**: 受け取った URL に画像を `PUT` で送る
-   - ⚠️ File API を呼ぶだけではアップロードされません。この手順を忘れると、後の AI API で 404（Not Found）エラーになります。
+   - ⚠️ File API を呼ぶだけではアップロードされません。この手順を忘れると、後の AI API で 404（Not Found）または 500（`unknown_internal_error`）エラーになります。
    - アップロードの代わりに、公開されている画像 URL を直接指定することもできます。
 3. **タスク作成**: 機能ごとの API（例: `POST /s2s/v2.0/task/skin-analysis`）に `file_id` を渡し、`task_id` を受け取る
 4. **状態確認（ポーリング）**: `GET /s2s/v2.0/task/skin-analysis/<task_id>` を一定間隔で呼び、`task_status` が `success` か `error` になるまで待つ

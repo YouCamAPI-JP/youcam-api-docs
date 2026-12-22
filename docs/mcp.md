@@ -25,7 +25,7 @@ YouCam API の MCP サーバーを登録すると、HTTP リクエストを自�
 - `Get_Upload_API_Info`: アップロード API の情報
 - `Get_Feature_Cost`: 機能ごとの消費ユニットの確認
 
-各サーバーのソースは公式 GitHub で公開されています（[beauty-skin-care-MCP](https://github.com/YouCam-API/beauty-skin-care-MCP)、[fashion-retail-MCP](https://github.com/YouCam-API/fashion-retail-MCP)、[creators-MCP](https://github.com/YouCam-API/creators-MCP)）。
+各サーバーの説明と接続設定は公式 GitHub にあります（[beauty-skin-care-MCP](https://github.com/YouCam-API/beauty-skin-care-MCP)、[fashion-retail-MCP](https://github.com/YouCam-API/fashion-retail-MCP)、[creators-MCP](https://github.com/YouCam-API/creators-MCP)）。
 
 ## 認証
 
@@ -104,15 +104,16 @@ MCP とは別に、AI エージェントにインストールして使う「Skil
 
 事前に必要なもの:
 
+- Node.js（`npx` を使うため）
 - Python 3 と pip
-- Python のパッケージ `requests`・`PyYAML`（各スキルのフォルダで `pip install -r scripts/requirements.txt` を実行すると入ります）
+- Python のパッケージ `requests`・`PyYAML`（各スキルのフォルダで `python scripts/youcam_core.py setup` または `pip install -r scripts/requirements.txt` を実行すると入ります）
 - 環境変数 `YOUCAM_API_KEY` に API キーを設定
 
 ```bash
 # 入れるスキルとエージェントを対話で選ぶ
 npx skills add YouCam-API/skills
 
-# すべてのスキルを入れる
+# すべてのスキルを、見つかったすべてのエージェントに入れる（選ぶ手順なし）
 npx skills add YouCam-API/skills --all
 
 # 肌診断のスキルだけを Claude Code に入れる例
