@@ -1,10 +1,10 @@
 # MCP で AI エージェントと連携する
 
-> 出典: [公式 MCP ページ](https://docs.perfectcorp.com/develop/mcp)（2026年10月時点）。最新の接続先・設定方法は公式を確認してください。
+> 出典: [公式 MCP ページ](https://docs.perfectcorp.com/develop/mcp)（2026年12月時点）。最新の接続先・設定方法は公式を確認してください。
 
 ## MCP とは
 
-MCP（Model Context Protocol）は、Claude や Cursor、VS Code の Copilot などの AI アシスタントが外部サービスを呼び出すための共通の仕組みです。
+MCP（Model Context Protocol）は、Claude、Codex、Cursor、VS Code の Copilot などの AI アシスタントが外部サービスを呼び出すための共通の仕組みです。
 
 YouCam API の MCP サーバーを登録すると、HTTP リクエストを自分で組み立てなくても、AI アシスタントに話しかけるだけで YouCam の AI 機能を使えます。リクエストの組み立て・認証・完了待ち（ポーリング）は AI アシスタント側が行います。
 
@@ -18,9 +18,18 @@ YouCam API の MCP サーバーを登録すると、HTTP リクエストを自�
 | Fashion（ファッション） | `https://mcp-api-01.makeupar.com/mcp/fashion` | 服・生地・靴・帽子・スカーフ・ジュエリー・時計・バッグの試着 |
 | Creators（クリエイター） | `https://mcp-api-01.makeupar.com/mcp/creators` | 画像生成・補正、背景処理、アバター／ヘッドショット生成、顔の入れ替え、動画生成 など |
 
+どのサーバーにも、次の 4 つの共通ツールがあります。
+
+- `File_Upload`: ファイルのアップロード
+- `Get_Running_Task_Status`: 実行中のタスクの状態確認
+- `Get_Upload_API_Info`: アップロード API の情報
+- `Get_Feature_Cost`: 機能ごとの消費ユニットの確認
+
+各サーバーのソースは公式 GitHub で公開されています（[beauty-skin-care-MCP](https://github.com/YouCam-API/beauty-skin-care-MCP)、[fashion-retail-MCP](https://github.com/YouCam-API/fashion-retail-MCP)、[creators-MCP](https://github.com/YouCam-API/creators-MCP)）。
+
 ## 認証
 
-YouCam API の API キーを `Authorization: Bearer <APIキー>` の形で送ります。キーは [API コンソール](https://yce.makeupar.com/api-console/en/api-keys/) で発行できます。
+YouCam API の API キーを `Authorization: Bearer <APIキー>` の形で送ります。キーは [API コンソール](https://yce.makeupar.com/api-console/ja/api-keys/) で発行できます。
 
 - 設定ファイルに書いたキーは、変更後に AI アシスタントを再読み込み（再起動）するまで反映されません。
 - 設定ファイルを Git などで共有する場合は、キーを含めないよう注意してください。
@@ -93,8 +102,21 @@ Node.js（npm）が必要です。「Settings → Developer → Edit Config」�
 
 MCP とは別に、AI エージェントにインストールして使う「Skills」も公開されています（[GitHub: YouCam-API/skills](https://github.com/YouCam-API/skills)、[公式 Skills ページ](https://docs.perfectcorp.com/develop/agent_skills)）。肌診断・顔の分析・メイク提案・ヘア提案・髪質診断・服の試着の 6 種類があります。
 
+事前に必要なもの:
+
+- Python 3 と pip
+- Python のパッケージ `requests`・`PyYAML`（各スキルのフォルダで `pip install -r scripts/requirements.txt` を実行すると入ります）
+- 環境変数 `YOUCAM_API_KEY` に API キーを設定
+
 ```bash
+# 入れるスキルとエージェントを対話で選ぶ
 npx skills add YouCam-API/skills
+
+# すべてのスキルを入れる
+npx skills add YouCam-API/skills --all
+
+# 肌診断のスキルだけを Claude Code に入れる例
+npx skills add YouCam-API/skills --skill skin-analysis-expert -a claude-code
 ```
 
 ## 関連ページ
